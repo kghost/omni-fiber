@@ -54,6 +54,7 @@ auto Fiber::TryJoin(const std::shared_ptr<Fiber>& child) -> bool {
 }
 
 auto Fiber::Join(const std::shared_ptr<Fiber>& child) -> Coroutine<void> {
+  assert(_Children.contains(child) || _FinishedChildren.contains(child));
   co_await Wait([&] -> bool { return _FinishedChildren.contains(child); });
   auto joined = TryJoin(child);
   assert(joined);
